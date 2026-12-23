@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart · Demo Gadgets</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/cart.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Demo Gadgets</a></header>
+<main>
+<h1>Your cart</h1>
+<p id="message" class="message" role="alert"></p>
+<div id="empty" hidden><p>Your cart is empty.</p><a class="button" href="/">See the shop</a></div>
+<div id="full" hidden>
+<section class="card"><table><thead><tr><th>Item</th><th>Quantity</th><th class="num">KES</th><th></th></tr></thead><tbody id="items"></tbody><tfoot><tr><th>Total</th><td></td><td class="num" id="total"></td><td></td></tr></tfoot></table></section>
+<form id="checkout" class="card"><h2>Where should it go?</h2>
+<label>Full name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Delivery address<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
+<button>Go to payment</button></form>
+</div>
+</main>
+</body>
+</html>

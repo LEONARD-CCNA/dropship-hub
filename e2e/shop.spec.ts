@@ -1,0 +1,50 @@
+import { expect, test } from '@playwright/test'
+
+test('buying something, from the shop to the door', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('article')).toHaveCount(6)
+  await page.screenshot({ path: 'shots/shop.png' })
+  const mouse = page.getByRole('article').filter({ hasText: 'Quiet wireless mouse' })
+  await mouse.getByRole('combobox').selectOption({ label: 'Pink' })
+  await mouse.getByRole('button', { name: 'Add to cart' }).click()
+  await page.getByRole('article').filter({ hasText: 'Phone stand' }).getByRole('button', { name: 'Add to cart' }).click()
+  await page.getByRole('link', { name: 'Cart (2)' }).click()
+  await page.getByLabel('Quantity of Quiet wireless mouse, Pink').fill('2')
+  await page.getByLabel('Quantity of Quiet wireless mouse, Pink').blur()
+  await page.getByLabel('Full name').fill('Amina Test')
+  await page.getByLabel('Email').fill('amina@example.com')
+  await page.getByLabel('Phone').fill('0700 000 001')
+  await page.getByLabel('Delivery address').fill('12 Example Road, Nairobi')
+  await page.screenshot({ path: 'shots/cart.png' })
+  await page.getByRole('button', { name: 'Go to payment' }).click()
+  await page.getByRole('button', { name: 'Pay' }).click()
+  await expect(page.getByRole('cell', { name: 'delivered' })).toHaveCount(2, { timeout: 25_000 })
+  await expect(page.getByText(/TRKS\d+KE/).first()).toBeVisible()
+  await page.screenshot({ path: 'shots/order.png' })
+})
+
+test('the back office', async ({ page }) => {
+  await page.goto('/admin.html')
+  await page.getByLabel('Password').fill('wrong')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await expect(page.getByRole('status')).toHaveText('Wrong password.')
+  await page.getByLabel('Password').fill('demo-password')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await expect(page.getByText('Every order is moving by itself')).toBeVisible()
+  await page.getByLabel('Supplier', { exact: true }).selectOption({ label: 'Harbour Direct (96%)' })
+  await page.getByLabel('Supplier’s product reference').fill('H-415')
+  await page.getByRole('button', { name: 'Import' }).click()
+  await expect(page.getByRole('status')).toHaveText('Imported.')
+  await page.screenshot({ path: 'shots/admin.png', fullPage: true })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'USB-C hub, 6 in 1' })).toBeVisible()
+})
+
+test('pages fit a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const path of ['/', '/cart.html', '/admin.html']) {
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
+  }
+})

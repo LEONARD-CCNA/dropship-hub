@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back office · Demo Gadgets</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/admin.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Demo Gadgets</a></header>
+<main>
+<h1>Back office</h1>
+<p id="message" class="message" role="status"></p>
+<form id="login" class="card narrow" hidden><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form>
+<div id="office" hidden>
+<div id="tiles" class="tiles"></div>
+<section class="card"><h2>Needs a person</h2><div id="stuck"></div></section>
+<section class="card"><h2>Latest orders</h2><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th class="num">KES</th><th>Payment</th></tr></thead><tbody id="recent"></tbody></table></section>
+<form id="import" class="card"><h2>Import a product</h2><div class="row"><label>Supplier<select name="supplierId"></select></label><label>Supplier’s product reference<input name="ref" required></label><label>Add as a second source for<select name="into"><option value="">Nothing, it is a new product</option></select></label><button>Import</button></div></form>
+<button id="sync" class="quiet">Refresh stock and prices</button>
+</div>
+</main>
+</body>
+</html>
